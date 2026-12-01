@@ -13,9 +13,12 @@ general it settles where b = d * N / N0, i.e. N = N0 * b / d.
 import numpy as np
 
 
-def simulate(W0=1000, M0=0, T=10.0, N0=1000, b=1.0, d=1.0, s=0.0, mu=0.0, rng=None):
+def simulate(W0=1000, M0=0, T=10.0, N0=1000, b=1.0, d=1.0, s=0.0, mu=0.0, rng=None,
+             stop_when_no_mutants=False):
     """Run one trajectory from (W0, M0) until time T or until the pool is empty.
 
+    stop_when_no_mutants ends the run as soon as M hits 0; with mu = 0 the
+    mutant can never come back, so the rest of the run would be wasted work.
     Returns three arrays: event times, wild-type counts, mutant counts.
     """
     rng = np.random.default_rng() if rng is None else rng
@@ -24,7 +27,7 @@ def simulate(W0=1000, M0=0, T=10.0, N0=1000, b=1.0, d=1.0, s=0.0, mu=0.0, rng=No
 
     while True:
         N = W + M
-        if N == 0:
+        if N == 0 or (stop_when_no_mutants and M == 0):
             break
         removal = d * N / N0  # per-cell removal rate at the current pool size
         rates = (b * W, b * (1 + s) * M, removal * W, removal * M)
