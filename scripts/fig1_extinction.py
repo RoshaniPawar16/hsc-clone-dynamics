@@ -57,8 +57,10 @@ colors = ["#2a78d6", "#eb6834", "#1baf7a"]
 for k in range(3):
     ax.errorbar(S_VALUES, frac[:, k], yerr=se[:, k], fmt="o-", color=colors[k],
                 lw=2, ms=6, capsize=2, label=labels[k])
-ax.plot(s_fine, [extinct_by_T(s) for s in s_fine], "-", color="#222222", lw=1.2,
-        label=f"branching process, extinct by T = {T:g}")
+# Drawn above the blue points and thinner than the blue line, so both stay visible
+# where they overlap.
+ax.plot(s_fine, [extinct_by_T(s) for s in s_fine], "-", color="#222222", lw=1.0,
+        zorder=4, label=f"branching process, extinct by T = {T:g}")
 ax.plot(s_fine, d_eff / (b * (1 + s_fine)), "--", color="#555555", lw=1.5,
         label=r"branching process, extinct ever: $d_{eff}/(b(1+s)) = 1/(1+s)$")
 if d != d_eff:  # only differs when d != b
