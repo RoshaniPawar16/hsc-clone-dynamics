@@ -48,4 +48,8 @@ Time is in years. No value below comes from the literature yet.
 
 ## What I do not understand yet
 
-TODO (written by me, not generated).
+1. Figure 1 uses a pool of 1,000 cells and one mutant, and the result matches the branching-process curve, which has no pool in it. So in this figure the pool size did nothing. A real pool is much larger, and a clone that grows large should at some point feel the pool. I do not know at what size that happens, or whether the removal rule I used is the one the group uses.
+
+2. In my code only wild-type cells mutate, so a clone keeps one identity for its whole life. That was enough for Figure 2. The project is about a second mutation landing in a clone that already has one, and this model cannot do that. I do not know how a second mutation should be represented: as a new clone inside the old one, or as a change to the old clone's rates.
+
+3. Every parameter is one I chose. With b = d = 1 and s = 0.1, one clone reaches 960 of 1,000 cells by sixty years. I do not know whether that comes from s being large, N0 being small, or both. I also do not know which of N0, b and s the lineage-tracing data can fix and which the model has to assume.
